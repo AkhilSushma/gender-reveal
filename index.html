@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Keep private family invitation off search engines when hosted on GitHub Pages -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Akhilesh ❤️ Sushmala | First Baby Gender Reveal RSVP</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            blush: '#E698A8',
+            blushLight: '#FBF0F2',
+            powder: '#7BB3D9',
+            powderLight: '#EFF6FB',
+            gold: '#C6A15B',
+            goldLight: '#F7F1E3',
+            charcoal: '#2B2927',
+            muted: '#6E6862',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 40px -12px rgba(43, 41, 39, 0.08)',
+            card: '0 8px 28px -8px rgba(43, 41, 39, 0.06)',
+            glowPink: '0 10px 30px -8px rgba(230, 152, 168, 0.45)',
+            glowBlue: '0 10px 30px -8px rgba(123, 179, 217, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling & subtle paper grain feel */
+    body {
+      background-color: #FDFBF7;
+      color: #2B2927;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Floating pastel bokeh background orbs */
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .bokeh-1 {
+      width: 340px;
+      height: 340px;
+      background: #E698A8;
+      top: -80px;
+      left: -80px;
+      animation-delay: 0s;
+    }
+    .bokeh-2 {
+      width: 380px;
+      height: 380px;
+      background: #7BB3D9;
+      top: 28%;
+      right: -110px;
+      animation-delay: -5s;
+    }
+    .bokeh-3 {
+      width: 280px;
+      height: 280px;
+      background: #E8D5B0;
+      bottom: -60px;
+      left: 15%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(22px, -18px) scale(1.06); }
+      100% { transform: translate(-18px, 24px) scale(0.96); }
+    }
+
+    /* Envelope Cover Gate Animations */
+    #cover-gate {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cover-gate.is-open {
+      opacity: 0;
+      transform: translateY(-24px) scale(1.03);
+      pointer-events: none;
+    }
+
+    .envelope-float {
+      animation: envelopeFloat 4.5s ease-in-out infinite;
+    }
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .wax-seal-pulse {
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198, 161, 91, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(198, 161, 91, 0); }
+    }
+
+    /* Equalizer Bars for Music Controller */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background-color: #C6A15B;
+      height: 6px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out infinite 0.15s; }
+    .music-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    .music-playing .eq-bar:nth-child(4) { animation: eqBounce 0.7s ease-in-out infinite 0.1s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    /* Reveal animation for main sections */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FDFBF7; }
+    ::-webkit-scrollbar-thumb { background: #E3DACB; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C6A15B; }
+
+    /* Confetti canvas always on top */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* 3D Flip Cards for Parent Fun Facts */
+    .flip-card {
+      perspective: 1000px;
+      height: 204px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush/30 selection:text-charcoal">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Background Bokeh -->
+  <div class="bokeh-orb bokeh-1" aria-hidden="true"></div>
+  <div class="bokeh-orb bokeh-2" aria-hidden="true"></div>
+  <div class="bokeh-orb bokeh-3" aria-hidden="true"></div>
+
+  <!-- Optional HTML5 Audio element (activated automatically when CUSTOM_SONG_URL is set) -->
+  <audio id="custom-audio" loop preload="auto"></audio>
+
+  <!-- ===================================================================== -->
+  <!-- 1. INTERACTIVE ENVELOPE COVER GATE (TAP TO OPEN)                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="cover-gate"
+    class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-ivory/95 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Open Gender Reveal Invitation"
+  >
+    <div class="envelope-float relative w-full max-w-md bg-white border border-gold/30 rounded-3xl p-7 sm:p-9 shadow-soft text-center overflow-hidden">
+      <!-- Soft pastel corner accents -->
+      <div class="pointer-events-none absolute -top-12 -left-12 w-32 h-32 rounded-full bg-powder/20 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-12 -right-12 w-32 h-32 rounded-full bg-blush/20 blur-2xl"></div>
+
+      <div class="relative z-10">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-gold font-semibold">
+          You&rsquo;re Invited
+        </p>
+
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-3 leading-tight">
+          <span data-bind="parentsNames">Akhilesh ❤️ Sushmala</span>
+        </h2>
+
+        <p class="font-serif italic text-base sm:text-lg text-muted mt-2">
+          First Baby Gender Reveal
+        </p>
+
+        <p class="text-xs uppercase tracking-[0.18em] text-muted mt-3" data-bind="dateDisplay">
+          Saturday, January 2, 2027
+        </p>
+
+        <!-- Wax Seal Interactive Button -->
+        <div class="my-7 flex justify-center">
+          <button
+            id="open-invite-btn"
+            type="button"
+            class="wax-seal-pulse group relative inline-flex flex-col items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-[#D8B979] via-gold to-[#A9843F] text-ivory shadow-md hover:scale-105 active:scale-95 transition-transform cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold/30"
+          >
+            <span class="font-serif text-lg font-semibold tracking-wide leading-none">Open</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] opacity-90 mt-1">With Music</span>
+          </button>
+        </div>
+
+        <p class="text-xs text-muted">
+          Tap the seal to open your invitation &amp; start the music
+        </p>
+
+        <button
+          id="open-silent-btn"
+          type="button"
+          class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-charcoal underline underline-offset-4 transition-colors cursor-pointer"
+        >
+          Open without sound
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. FLOATING MUSIC CONTROLLER (BOTTOM-RIGHT PILL)                      -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 right-4 z-40">
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Toggle background music"
+      title="Toggle background music"
+      class="group flex items-center gap-2.5 bg-white/95 backdrop-blur-md border border-gold/30 rounded-full pl-3.5 pr-4 py-2.5 shadow-soft hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+    >
+      <!-- Animated Equalizer Bars -->
+      <div id="eq-bars" class="flex items-end gap-[3px] h-4 w-5 justify-center">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <div class="text-left leading-tight">
+        <span id="music-status-text" class="block text-xs font-semibold text-charcoal">Sound Off</span>
+        <span id="music-sub-label" class="block text-[10px] text-muted">Lullaby Preview</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN PAGE CONTENT                                                     -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-24">
+
+    <!-- =================================================================== -->
+    <!-- 3. HERO SECTION & LIVE COUNTDOWN TIMER                              -->
+    <!-- =================================================================== -->
+    <header class="pt-20 sm:pt-24 pb-12 text-center fade-up">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-gold/25 shadow-sm text-xs font-medium text-muted mb-6">
+        <span class="w-2 h-2 rounded-full bg-powder"></span>
+        <span class="tracking-widest uppercase text-[11px] text-charcoal">Gender Reveal Celebration</span>
+        <span class="w-2 h-2 rounded-full bg-blush"></span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-charcoal leading-[1.08]">
+        <span class="text-powder">Boy</span>
+        <span class="italic font-normal text-gold mx-1 sm:mx-2">or</span>
+        <span class="text-blush">Girl?</span>
+      </h1>
+
+      <p class="mt-5 font-serif italic text-xl sm:text-2xl text-muted">
+        Join <span class="text-charcoal not-italic font-medium" data-bind="parentsNames">Akhilesh ❤️ Sushmala</span> as we celebrate our first baby Gender Reveal
+      </p>
+
+      <!-- Date & Location Preview Pill -->
+      <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-2.5 rounded-2xl bg-white/90 border border-gold/20 shadow-card text-sm text-charcoal">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span data-bind="dateDisplay">Saturday, January 2, 2027</span>
+        </span>
+        <span class="hidden sm:inline text-gold/50">&bull;</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span data-bind="venueAddress">2616 Tarleton Corner Dr</span>
+        </span>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div class="mt-9 max-w-lg mx-auto">
+        <p id="countdown-label" class="text-xs uppercase tracking-[0.22em] text-muted mb-3">Countdown to the Big Reveal</p>
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="bg-white/90 border border-gold/20 rounded-2xl py-3.5 px-2 shadow-card">
+            <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-muted mt-0.5">Days</div>
+          </div>
+          <div class="bg-white/90 border border-gold/20 rounded-2xl py-3.5 px-2 shadow-card">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-muted mt-0.5">Hours</div>
+          </div>
+          <div class="bg-white/90 border border-gold/20 rounded-2xl py-3.5 px-2 shadow-card">
+            <div id="cd-mins" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-muted mt-0.5">Mins</div>
+          </div>
+          <div class="bg-white/90 border border-gold/20 rounded-2xl py-3.5 px-2 shadow-card">
+            <div id="cd-secs" class="font-serif text-2xl sm:text-3xl font-semibold text-gold">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-muted mt-0.5">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump CTA -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="#fun-facts-section"
+          class="px-5 py-2.5 rounded-full bg-charcoal text-ivory text-sm font-medium hover:bg-charcoal/90 transition-colors shadow-sm"
+        >
+          Akhilesh vs. Sushmala
+        </a>
+        <a
+          href="#rsvp-section"
+          class="px-5 py-2.5 rounded-full bg-white border border-gold/30 text-charcoal text-sm font-medium hover:bg-goldLight/50 transition-colors"
+        >
+          RSVP Now
+        </a>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 3.5 INTERACTIVE "AKHILESH VS. SUSHMALA" FUN FACTS FLIP CARDS        -->
+    <!-- =================================================================== -->
+    <section id="fun-facts-section" class="py-10 fade-up">
+      <div class="bg-white/90 backdrop-blur-sm border border-gold/20 rounded-3xl p-6 sm:p-9 shadow-soft">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Meet the Parents-to-Be</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1.5">
+            Akhilesh <span class="italic font-normal text-gold">vs.</span> Sushmala
+          </h2>
+          <p class="text-sm text-muted mt-2">
+            Tap each card to reveal who&rsquo;s who as we get ready for baby!
+          </p>
+        </div>
+
+        <!-- Progress Pill + Flip All / Reset Button -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gold/15">
+          <span
+            id="facts-progress-pill"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldLight/80 border border-gold/25 text-xs font-semibold text-charcoal"
+          >
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span id="facts-revealed-text">0 of 6 Cards Flipped</span>
+          </span>
+
+          <button
+            id="flip-all-btn"
+            type="button"
+            class="px-4 py-1.5 rounded-full bg-ivory border border-gold/30 text-xs font-semibold text-charcoal hover:bg-goldLight/70 transition-colors cursor-pointer"
+          >
+            Flip All Cards
+          </button>
+        </div>
+
+        <!-- 6 Interactive 3D Flip Cards (2 cols mobile, 3 cols desktop) -->
+        <div id="fun-facts-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
+          <!-- Populated dynamically from PARENT_FUN_FACTS in JS -->
+        </div>
+
+        <!-- Fun Tally Bar -->
+        <div class="mt-7 pt-5 border-t border-gold/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">
+            Parent Scoreboard
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-powderLight border border-powder/30 text-xs font-semibold text-charcoal">
+              <span class="text-powder">Akhilesh:</span>
+              <span id="score-akhilesh" class="text-powder font-bold">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blushLight border border-blush/30 text-xs font-semibold text-charcoal">
+              <span class="text-blush">Sushmala:</span>
+              <span id="score-sushmala" class="text-blush font-bold">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-goldLight border border-gold/30 text-xs font-semibold text-charcoal">
+              <span class="text-gold">Both:</span>
+              <span id="score-both" class="text-gold font-bold">0</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE "CAST YOUR VOTE" SECTION & LIVE POLL BAR             -->
+    <!-- =================================================================== -->
+    <section id="vote-section" class="py-10 fade-up">
+      <div class="bg-white/90 backdrop-blur-sm border border-gold/20 rounded-3xl p-6 sm:p-9 shadow-soft">
+        <div class="text-center max-w-xl mx-auto mb-7">
+          <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Make Your Prediction</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1.5">
+            What's Your Guess?
+          </h2>
+          <p class="text-sm text-muted mt-2">
+            Tap a team below to cast your vote—your pick will automatically sync with your RSVP.
+          </p>
+        </div>
+
+        <!-- Team Boy & Team Girl Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <!-- Team Boy Card -->
+          <button
+            id="vote-boy-card"
+            type="button"
+            data-team="boy"
+            class="vote-card group relative text-left p-6 rounded-2xl bg-powderLight/70 border-2 border-powder/25 hover:border-powder hover:shadow-glowBlue transition-all duration-300 cursor-pointer"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-powder">
+                <!-- Bow-Tie SVG Icon -->
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm-3.2 1.5L3 8.2v7.6l5.8-3.8zm6.4 0L21 15.8V8.2L15.2 12z"/>
+                </svg>
+              </div>
+              <span class="vote-check hidden px-2.5 py-1 rounded-full bg-powder text-white text-xs font-semibold">
+                Your Pick &#10003;
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal">Team Boy</h3>
+            <p class="text-sm text-muted mt-1">Little bow ties, big adventures, and sweet baby blues.</p>
+          </button>
+
+          <!-- Team Girl Card -->
+          <button
+            id="vote-girl-card"
+            type="button"
+            data-team="girl"
+            class="vote-card group relative text-left p-6 rounded-2xl bg-blushLight/70 border-2 border-blush/25 hover:border-blush hover:shadow-glowPink transition-all duration-300 cursor-pointer"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blush">
+                <!-- Ribbon Bow SVG Icon -->
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 10.2c-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6s1.6-.7 1.6-1.6c0-.9-.7-1.6-1.6-1.6zm-2.8.4C7.3 8.5 4.2 7.6 3.3 9.2c-.8 1.5.8 3.9 3.6 4.1l-1.9 4.5 2.4.7 2.1-4.3c.2.1.4.1.6.1l-.9-3.7zm5.6 0l-.9 3.7c.2 0 .4 0 .6-.1l2.1 4.3 2.4-.7-1.9-4.5c2.8-.2 4.4-2.6 3.6-4.1-.9-1.6-4-.7-5.9 1.4z"/>
+                </svg>
+              </div>
+              <span class="vote-check hidden px-2.5 py-1 rounded-full bg-blush text-white text-xs font-semibold">
+                Your Pick &#10003;
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal">Team Girl</h3>
+            <p class="text-sm text-muted mt-1">Sweet little bows, rosy cheeks, and sugar &amp; spice.</p>
+          </button>
+        </div>
+
+        <!-- Live Split Poll Progress Bar -->
+        <div class="mt-8 pt-6 border-t border-gold/15">
+          <div class="flex items-center justify-between text-sm font-semibold mb-2.5">
+            <span class="text-powder">Team Boy: <span id="boy-percent">50%</span></span>
+            <span class="text-xs font-medium text-muted" id="total-votes-label">0 votes cast</span>
+            <span class="text-blush">Team Girl: <span id="girl-percent">50%</span></span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-ivory overflow-hidden flex shadow-inner border border-gold/15">
+            <div
+              id="boy-bar"
+              class="h-full bg-gradient-to-r from-[#66A3CE] to-powder transition-all duration-700 ease-out"
+              style="width: 50%;"
+            ></div>
+            <div
+              id="girl-bar"
+              class="h-full bg-gradient-to-r from-blush to-[#DC8295] transition-all duration-700 ease-out"
+              style="width: 50%;"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. EVENT DETAILS, DRESS CODE SWATCHES & ONE-TAP CALENDAR            -->
+    <!-- =================================================================== -->
+    <section id="details-section" class="py-10 fade-up">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">The Celebration</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1.5">
+          Event Details
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Date & Time + Calendar Card -->
+        <div class="bg-white/90 border border-gold/20 rounded-3xl p-6 sm:p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-goldLight flex items-center justify-center text-gold mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal">When</h3>
+            <p class="text-base font-medium text-charcoal mt-2" data-bind="dateDisplay">Saturday, January 2, 2027</p>
+            <p class="text-sm text-muted mt-0.5" data-bind="timeDisplay">4:00 PM – 10:00 PM</p>
+            <p class="text-xs text-gold font-semibold mt-2">
+              Please RSVP by <span data-bind="rsvpDeadline">Dec 25th, 2026</span>
+            </p>
+          </div>
+
+          <!-- One-Tap Add to Calendar Buttons -->
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a
+              id="google-cal-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ivory border border-gold/30 text-xs font-semibold text-charcoal hover:bg-goldLight/60 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Google Calendar
+            </a>
+            <button
+              id="ics-download-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ivory border border-gold/30 text-xs font-semibold text-charcoal hover:bg-goldLight/60 transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Apple / Outlook (.ics)
+            </button>
+          </div>
+        </div>
+
+        <!-- Location Card -->
+        <div class="bg-white/90 border border-gold/20 rounded-3xl p-6 sm:p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-goldLight flex items-center justify-center text-gold mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal">Where</h3>
+            <p class="text-base font-medium text-charcoal mt-2" data-bind="venueAddress">2616 Tarleton Corner Dr</p>
+            <p class="text-xs text-muted mt-2">Tap below for turn-by-turn directions in Google Maps.</p>
+          </div>
+
+          <div class="mt-6">
+            <a
+              id="maps-link-btn"
+              href="https://www.google.com/maps/search/?api=1&query=2616+Tarleton+Corner+Dr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal text-ivory text-xs font-semibold hover:bg-charcoal/90 transition-colors shadow-sm"
+            >
+              <span>Get Directions (Google Maps)</span>
+              <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Evening Schedule Timeline Card -->
+        <div class="bg-white/90 border border-gold/20 rounded-3xl p-6 sm:p-7 shadow-card">
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mb-4">Evening Schedule</h3>
+          <ol class="relative border-l border-gold/30 ml-2.5 space-y-5">
+            <li class="pl-5 relative">
+              <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold"></span>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold">4:00 PM</p>
+              <p class="text-sm font-semibold text-charcoal">Mingle, drinks, snacks &amp; meet our family &amp; friends</p>
+              <p class="text-xs text-muted">Grab a drink, enjoy snacks, and cast your vote.</p>
+            </li>
+            <li class="pl-5 relative">
+              <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-powder"></span>
+              <p class="text-xs font-semibold uppercase tracking-wider text-powder">5:00 PM</p>
+              <p class="text-sm font-semibold text-charcoal">Games &amp; Fun time starts</p>
+              <p class="text-xs text-muted">Friendly competition, laughs, and baby predictions.</p>
+            </li>
+            <li class="pl-5 relative">
+              <span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-blush ring-4 ring-blush/20"></span>
+              <div class="p-3 -ml-1 rounded-2xl bg-gradient-to-r from-powderLight/70 via-goldLight/60 to-blushLight/70 border border-gold/25">
+                <p class="text-xs font-bold uppercase tracking-wider text-blush">7:30 PM ✨</p>
+                <p class="text-sm font-bold text-charcoal mt-0.5">The Big Reveal!</p>
+                <p class="text-xs text-muted mt-0.5">Gather together as we find out—Boy or Girl!</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Dress Code Swatches Card -->
+        <div class="bg-white/90 border border-gold/20 rounded-3xl p-6 sm:p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal">Wear Your Guess!</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Show your team spirit! Dress in garden-party casual using soft blush pink if you think it's a girl, powder blue for a boy, or warm neutral cream if you're keeping it a mystery.
+            </p>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-2xl bg-ivory border border-gold/15">
+              <div class="w-10 h-10 rounded-full mx-auto shadow-inner border-2 border-white" style="background-color: #E698A8;"></div>
+              <p class="text-xs font-semibold text-charcoal mt-2">Blush Pink</p>
+              <p class="text-[11px] text-muted">Team Girl</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory border border-gold/15">
+              <div class="w-10 h-10 rounded-full mx-auto shadow-inner border-2 border-white" style="background-color: #7BB3D9;"></div>
+              <p class="text-xs font-semibold text-charcoal mt-2">Powder Blue</p>
+              <p class="text-[11px] text-muted">Team Boy</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-ivory border border-gold/15">
+              <div class="w-10 h-10 rounded-full mx-auto shadow-inner border-2 border-white" style="background-color: #EDE5D8;"></div>
+              <p class="text-xs font-semibold text-charcoal mt-2">Neutral Cream</p>
+              <p class="text-[11px] text-muted">Undecided</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. CUSTOM RSVP & BABY PREDICTION FORM                               -->
+    <!-- =================================================================== -->
+    <section id="rsvp-section" class="py-10 fade-up">
+      <div class="bg-white/95 border border-gold/25 rounded-3xl p-6 sm:p-10 shadow-soft">
+        <!-- Form Header -->
+        <div class="text-center max-w-lg mx-auto mb-8">
+          <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Kindly Reply</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1.5">
+            RSVP &amp; Baby Wishes
+          </h2>
+          <p class="text-sm text-muted mt-2">
+            Please RSVP by <span class="font-semibold text-charcoal" data-bind="rsvpDeadline">Dec 25th, 2026</span>.
+          </p>
+        </div>
+
+        <!-- Inline Error Banner (replaces alert()) -->
+        <div
+          id="form-error"
+          class="hidden mb-6 p-4 rounded-2xl bg-blushLight border border-blush/40 text-sm text-charcoal flex items-center gap-2.5"
+          role="alert"
+        >
+          <svg class="w-5 h-5 text-blush shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="form-error-text">Please enter your name to submit your RSVP.</span>
+        </div>
+
+        <!-- RSVP Form -->
+        <form id="rsvp-form" novalidate class="space-y-6">
+          <!-- Name & Contact -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                Guest Name(s) <span class="text-blush">*</span>
+              </label>
+              <input
+                id="guest-name"
+                name="name"
+                type="text"
+                required
+                placeholder="e.g., Maya & Liam Brooks"
+                class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/25 text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition"
+              />
+            </div>
+            <div>
+              <label for="guest-contact" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                Email or Phone <span class="text-muted font-normal normal-case">(optional)</span>
+              </label>
+              <input
+                id="guest-contact"
+                name="contact"
+                type="text"
+                placeholder="For any last-minute updates"
+                class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/25 text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition"
+              />
+            </div>
+          </div>
+
+          <!-- Attendance Choice Cards -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
+              Will You Be Joining Us?
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attending" value="yes" checked class="peer sr-only" />
+                <div class="p-4 rounded-2xl border-2 border-gold/20 bg-ivory peer-checked:border-charcoal peer-checked:bg-white peer-checked:shadow-sm transition-all flex items-center gap-3">
+                  <span class="w-5 h-5 rounded-full border-2 border-gold/50 flex items-center justify-center shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-charcoal opacity-0 peer-checked:opacity-100"></span>
+                  </span>
+                  <div>
+                    <p class="text-sm font-semibold text-charcoal">Joyfully Attending</p>
+                    <p class="text-xs text-muted">Can't wait to celebrate!</p>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="attending" value="no" class="peer sr-only" />
+                <div class="p-4 rounded-2xl border-2 border-gold/20 bg-ivory peer-checked:border-charcoal peer-checked:bg-white peer-checked:shadow-sm transition-all flex items-center gap-3">
+                  <span class="w-5 h-5 rounded-full border-2 border-gold/50 flex items-center justify-center shrink-0"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-charcoal">Sending Love from Afar</p>
+                    <p class="text-xs text-muted">Still voting &amp; cheering you on!</p>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Attending-Only Fields (Guest Count Steppers + Dietary) -->
+          <div id="attending-details" class="space-y-4 p-5 rounded-2xl bg-ivory/80 border border-gold/15">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Adults Stepper -->
+              <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-gold/20">
+                <div>
+                  <p class="text-sm font-semibold text-charcoal">Adults</p>
+                  <p class="text-xs text-muted">Including yourself</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" data-stepper="adults" data-dir="-1" class="w-8 h-8 rounded-full bg-ivory border border-gold/30 text-charcoal font-semibold hover:bg-goldLight transition cursor-pointer" aria-label="Decrease adults">&minus;</button>
+                  <span id="adults-count" class="w-5 text-center font-semibold text-charcoal">1</span>
+                  <button type="button" data-stepper="adults" data-dir="1" class="w-8 h-8 rounded-full bg-ivory border border-gold/30 text-charcoal font-semibold hover:bg-goldLight transition cursor-pointer" aria-label="Increase adults">+</button>
+                </div>
+              </div>
+
+              <!-- Kids Stepper -->
+              <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-gold/20">
+                <div>
+                  <p class="text-sm font-semibold text-charcoal">Kids</p>
+                  <p class="text-xs text-muted">Little ones welcome</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" data-stepper="kids" data-dir="-1" class="w-8 h-8 rounded-full bg-ivory border border-gold/30 text-charcoal font-semibold hover:bg-goldLight transition cursor-pointer" aria-label="Decrease kids">&minus;</button>
+                  <span id="kids-count" class="w-5 text-center font-semibold text-charcoal">0</span>
+                  <button type="button" data-stepper="kids" data-dir="1" class="w-8 h-8 rounded-full bg-ivory border border-gold/30 text-charcoal font-semibold hover:bg-goldLight transition cursor-pointer" aria-label="Increase kids">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preferred Food Selection (Veg / Non-Veg / Both) -->
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
+                Preferred Food <span class="text-blush">*</span>
+              </span>
+              <div class="grid grid-cols-3 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="foodPreference" value="Veg" class="peer sr-only" />
+                  <div class="py-3 px-2 rounded-xl text-center border-2 border-gold/25 bg-white text-xs sm:text-sm font-semibold text-charcoal peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition-all">
+                    🌿 Veg
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="foodPreference" value="Non-Veg" class="peer sr-only" />
+                  <div class="py-3 px-2 rounded-xl text-center border-2 border-gold/25 bg-white text-xs sm:text-sm font-semibold text-charcoal peer-checked:border-amber-600 peer-checked:bg-amber-50 peer-checked:text-amber-900 transition-all">
+                    🍗 Non-Veg
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="foodPreference" value="Both (Veg & Non-Veg)" class="peer sr-only" />
+                  <div class="py-3 px-2 rounded-xl text-center border-2 border-gold/25 bg-white text-xs sm:text-sm font-semibold text-charcoal peer-checked:border-charcoal peer-checked:bg-goldLight peer-checked:text-charcoal transition-all">
+                    🍽️ Both
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="guest-dietary" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                Food Split or Allergies <span class="text-muted font-normal normal-case">(optional)</span>
+              </label>
+              <input
+                id="guest-dietary"
+                name="dietary"
+                type="text"
+                placeholder="e.g., 2 Veg & 1 Non-Veg, nut allergy, gluten-free"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/25 text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/40 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Team Vote Selector (Synced with Section 4) -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
+              Your Official Vote
+            </span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="teamVote" value="boy" class="peer sr-only" />
+                <div class="py-3 px-2 rounded-xl text-center border-2 border-powder/25 bg-powderLight/50 text-xs sm:text-sm font-semibold text-charcoal peer-checked:border-powder peer-checked:bg-powder peer-checked:text-white transition-all">
+                  Team Boy
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="teamVote" value="girl" class="peer sr-only" />
+                <div class="py-3 px-2 rounded-xl text-center border-2 border-blush/25 bg-blushLight/50 text-xs sm:text-sm font-semibold text-charcoal peer-checked:border-blush peer-checked:bg-blush peer-checked:text-white transition-all">
+                  Team Girl
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="teamVote" value="cake" checked class="peer sr-only" />
+                <div class="py-3 px-2 rounded-xl text-center border-2 border-gold/25 bg-goldLight/50 text-xs sm:text-sm font-semibold text-charcoal peer-checked:border-gold peer-checked:bg-gold peer-checked:text-white transition-all">
+                  Here for Cake
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Fun Baby Prediction & Sweet Wish -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-prediction" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                Gut Feeling / Birth Weight Guess <span class="text-muted font-normal normal-case">(optional)</span>
+              </label>
+              <input
+                id="guest-prediction"
+                name="prediction"
+                type="text"
+                placeholder="e.g., 7 lbs 6 oz & full head of hair!"
+                class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/25 text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/40 transition"
+              />
+            </div>
+            <div>
+              <label for="guest-wish" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">
+                A Sweet Wish for Baby <span class="text-muted font-normal normal-case">(shown on wall)</span>
+              </label>
+              <textarea
+                id="guest-wish"
+                name="wish"
+                rows="2"
+                placeholder="Share a short note or blessing for the little one..."
+                class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-gold/25 text-sm text-charcoal placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/40 transition resize-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button
+              id="rsvp-submit-btn"
+              type="submit"
+              class="w-full py-4 px-6 rounded-2xl bg-charcoal text-ivory font-semibold text-sm sm:text-base tracking-wide shadow-md hover:bg-charcoal/90 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+            >
+              <span id="submit-btn-text">Send My RSVP</span>
+              <svg id="submit-spinner" class="hidden w-5 h-5 animate-spin text-gold" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Personalized Confirmation View (hidden until submitted) -->
+        <div id="rsvp-confirmation" class="hidden text-center py-6">
+          <div class="w-16 h-16 mx-auto rounded-full bg-goldLight flex items-center justify-center text-gold mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 id="confirm-heading" class="font-serif text-3xl font-semibold text-charcoal">Thank You!</h3>
+          <p id="confirm-message" class="text-sm sm:text-base text-muted max-w-md mx-auto mt-2 leading-relaxed"></p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="edit-rsvp-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-ivory border border-gold/30 text-xs sm:text-sm font-semibold text-charcoal hover:bg-goldLight/60 transition cursor-pointer"
+            >
+              Edit Response
+            </button>
+            <button
+              id="another-rsvp-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-charcoal text-ivory text-xs sm:text-sm font-semibold hover:bg-charcoal/90 transition cursor-pointer"
+            >
+              Submit Another RSVP
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. LIVE "WISHES FOR BABY" GUESTBOOK WALL                            -->
+    <!-- =================================================================== -->
+    <section id="wishes-section" class="py-10 fade-up">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Guestbook</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1.5">
+          Wishes for <span data-bind="babyTitle">Baby</span>
+        </h2>
+      </div>
+
+      <div id="wishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-8 border-t border-gold/20 text-center text-xs text-muted">
+      <p class="font-serif italic text-base text-charcoal mb-1">
+        With love, <span data-bind="parentsNames">Akhilesh ❤️ Sushmala</span>
+      </p>
+      <p>Can't wait to celebrate this sweet new chapter with you.</p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: CONFIG, MUSIC ENGINE, CONFETTI, POLL & RSVP LOGIC         -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * EASY CONFIGURATION
+     * Paste your custom song file/URL and Google Apps Script URL below.
+     * =========================================================================
+     */
+    // Upload an MP3 to your GitHub repo (e.g., "./song.mp3") and paste the path here:
+    const CUSTOM_SONG_URL = "";
+    const CUSTOM_SONG_TITLE = "Lullaby Preview";
+
+    // Connected to your deployed Google Apps Script Web App URL:
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfW_AiPlPHqpOZht98nmd57Nbd0itNqCjnp5aoE8_beXTISwDeg0Yu4Rl4IW10BPgtNA/exec";
+
+    // Customize your 6 "Akhilesh vs. Sushmala" Fun Facts below (who: 'akhilesh', 'sushmala', or 'both'):
+    const PARENT_FUN_FACTS = [
+      {
+        id: "diaper",
+        icon: "🍼",
+        question: "First Diaper Duty",
+        prompt: "Who will change the very first diaper?",
+        answer: "Akhilesh!",
+        note: "Brave dad reporting for duty!",
+        who: "akhilesh",
+      },
+      {
+        id: "guess",
+        icon: "🎉",
+        question: "Parents' Secret Guess",
+        prompt: "Who thinks it's a Boy vs. Girl?",
+        answer: "Split House!",
+        note: "Akhilesh & Sushmala are keeping you guessing!",
+        who: "both",
+      },
+      {
+        id: "shopping",
+        icon: "🛍️",
+        question: "Baby Shopping Spree",
+        prompt: "Who will buy way too many cute outfits?",
+        answer: "Sushmala!",
+        note: "Already eyeing all the tiny shoes!",
+        who: "sushmala",
+      },
+      {
+        id: "wakeup",
+        icon: "🌙",
+        question: "3:00 AM Wake-Up",
+        prompt: "Who will jump out of bed faster at night?",
+        answer: "Sushmala!",
+        note: "Mom radar never sleeps!",
+        who: "sushmala",
+      },
+      {
+        id: "spoiler",
+        icon: "🧸",
+        question: "The Bigger Spoiler",
+        prompt: "Who will spoil our baby the most?",
+        answer: "Akhilesh!",
+        note: "Already can't say no to our little one!",
+        who: "akhilesh",
+      },
+      {
+        id: "photos",
+        icon: "📸",
+        question: "Paparazzi Parent",
+        prompt: "Who will take 1,000 baby photos first?",
+        answer: "Both of Us!",
+        note: "Extra phone storage coming right up!",
+        who: "both",
+      },
+    ];
+
+    const EVENT_CONFIG = {
+      parentsNames: "Akhilesh ❤️ Sushmala",
+      babyTitle: "Baby",
+      dateDisplay: "Saturday, January 2, 2027",
+      timeDisplay: "4:00 PM – 10:00 PM",
+      rsvpDeadline: "Dec 25th, 2026",
+      venueAddress: "2616 Tarleton Corner Dr",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=2616+Tarleton+Corner+Dr",
+      // Event window for calendar downloads & countdown to the 7:30 PM Big Reveal
+      eventStart: "20270102T160000",
+      eventEnd: "20270102T220000",
+      revealDateISO: "2027-01-02T19:30:00",
+      calendarTitle: "Akhilesh & Sushmala's First Baby Gender Reveal",
+      calendarDescription:
+        "Join Akhilesh & Sushmala to celebrate our first baby Gender Reveal! 4:00 PM Mingle & Snacks, 5:00 PM Games & Fun, 7:30 PM The Big Reveal!",
+    };
+
+    /* =======================================================================
+       1. HELPER UTILITIES & DOM CONFIG BINDING
+       ======================================================================= */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function bindConfigToDOM() {
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const key = el.getAttribute("data-bind");
+        if (EVENT_CONFIG[key]) {
+          el.textContent = EVENT_CONFIG[key];
+        }
+      });
+
+      const mapsBtn = document.getElementById("maps-link-btn");
+      if (mapsBtn) mapsBtn.href = EVENT_CONFIG.mapsUrl;
+
+      const googleCalBtn = document.getElementById("google-cal-btn");
+      if (googleCalBtn) {
+        const params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: EVENT_CONFIG.calendarTitle,
+          dates: `${EVENT_CONFIG.eventStart}/${EVENT_CONFIG.eventEnd}`,
+          details: EVENT_CONFIG.calendarDescription,
+          location: EVENT_CONFIG.venueAddress,
+        });
+        googleCalBtn.href = `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
+      const icsBtn = document.getElementById("ics-download-btn");
+      if (icsBtn) {
+        icsBtn.addEventListener("click", () => {
+          const icsLines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Gender Reveal RSVP//EN",
+            "BEGIN:VEVENT",
+            `DTSTART:${EVENT_CONFIG.eventStart}`,
+            `DTEND:${EVENT_CONFIG.eventEnd}`,
+            `SUMMARY:${EVENT_CONFIG.calendarTitle}`,
+            `DESCRIPTION:${EVENT_CONFIG.calendarDescription}`,
+            `LOCATION:${EVENT_CONFIG.venueAddress}`,
+            "END:VEVENT",
+            "END:VCALENDAR",
+          ].join("\r\n");
+
+          const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "Akhilesh-Sushmala-Gender-Reveal.ics";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      const musicSubLabel = document.getElementById("music-sub-label");
+      if (musicSubLabel) {
+        musicSubLabel.textContent = CUSTOM_SONG_TITLE || "Lullaby Preview";
+      }
+    }
+
+    /* =======================================================================
+       2. LIVE COUNTDOWN TIMER
+       ======================================================================= */
+    function updateCountdown() {
+      const targetTime = new Date(EVENT_CONFIG.revealDateISO).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-mins");
+      const secsEl = document.getElementById("cd-secs");
+      const labelEl = document.getElementById("countdown-label");
+
+      if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minsEl.textContent = "00";
+        secsEl.textContent = "00";
+        if (labelEl) labelEl.textContent = "It's Reveal Day!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minsEl.textContent = String(mins).padStart(2, "0");
+      secsEl.textContent = String(secs).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =======================================================================
+       3. SCROLL FADE-IN ANIMATIONS
+       ======================================================================= */
+    function initFadeUpObserver() {
+      const elements = document.querySelectorAll(".fade-up");
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /* =======================================================================
+       4. RESPONSIVE CONFETTI ENGINE
+       ======================================================================= */
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
+    let confettiParticles = [];
+    let confettiFrameId = null;
+
+    function resizeConfettiCanvas() {
+      if (!confettiCanvas) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(theme = "both") {
+      if (!confettiCanvas || !confettiCtx) return;
+
+      const palettes = {
+        boy: ["#7BB3D9", "#A7D0EC", "#C6A15B", "#FFFFFF"],
+        girl: ["#E698A8", "#F4BAC6", "#C6A15B", "#FFFFFF"],
+        both: ["#7BB3D9", "#E698A8", "#C6A15B", "#F4D69B", "#FFFFFF"],
+      };
+      const colors = palettes[theme] || palettes.both;
+
+      for (let i = 0; i < 85; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          alpha: 1,
+        });
+      }
+
+      if (!confettiFrameId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      if (!confettiCtx || !confettiCanvas) return;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles = confettiParticles.filter((p) => p.alpha > 0.02 && p.y < confettiCanvas.height + 30);
+
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height * 0.72) {
+          p.alpha -= 0.02;
+        }
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiFrameId = null;
+      }
+    }
+
+    /* =======================================================================
+       5. BACKGROUND MUSIC ENGINE (CUSTOM MP3 OR BUILT-IN LULLABY SYNTH)
+       ======================================================================= */
+    const customAudioEl = document.getElementById("custom-audio");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const eqBarsEl = document.getElementById("eq-bars");
+    const musicStatusText = document.getElementById("music-status-text");
+
+    let isMusicPlaying = false;
+    let audioCtx = null;
+    let lullabyTimer = null;
+    let lullabyNoteIdx = 0;
+
+    // Gentle music-box arpeggio notes (Hz) used when CUSTOM_SONG_URL is blank
+    const LULLABY_NOTES = [
+      523.25, 659.25, 783.99, 1046.5, 783.99, 659.25,
+      587.33, 698.46, 880.0, 1046.5, 880.0, 698.46,
+      523.25, 659.25, 783.99, 987.77, 783.99, 659.25,
+    ];
+
+    function playLullabyNote(freq) {
+      if (!audioCtx || audioCtx.state !== "running") return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.95);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.0);
+      } catch (err) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function updateMusicUI() {
+      if (musicStatusText) {
+        musicStatusText.textContent = isMusicPlaying ? "Playing" : "Sound Off";
+      }
+      if (eqBarsEl) {
+        eqBarsEl.classList.toggle("music-playing", isMusicPlaying);
+      }
+    }
+
+    function startMusic() {
+      if (isMusicPlaying) return;
+
+      if (CUSTOM_SONG_URL && customAudioEl) {
+        if (customAudioEl.getAttribute("src") !== CUSTOM_SONG_URL) {
+          customAudioEl.src = CUSTOM_SONG_URL;
+        }
+        customAudioEl.volume = 0.65;
+        customAudioEl
+          .play()
+          .then(() => {
+            isMusicPlaying = true;
+            updateMusicUI();
+          })
+          .catch(() => {
+            isMusicPlaying = false;
+            updateMusicUI();
+          });
+        return;
+      }
+
+      // Fallback: built-in gentle Web Audio API lullaby
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        isMusicPlaying = true;
+        updateMusicUI();
+
+        playLullabyNote(LULLABY_NOTES[lullabyNoteIdx % LULLABY_NOTES.length]);
+        lullabyNoteIdx++;
+        lullabyTimer = setInterval(() => {
+          playLullabyNote(LULLABY_NOTES[lullabyNoteIdx % LULLABY_NOTES.length]);
+          lullabyNoteIdx++;
+        }, 620);
+      } catch (err) {
+        isMusicPlaying = false;
+        updateMusicUI();
+      }
+    }
+
+    function stopMusic() {
+      if (customAudioEl) {
+        customAudioEl.pause();
+      }
+      if (lullabyTimer) {
+        clearInterval(lullabyTimer);
+        lullabyTimer = null;
+      }
+      isMusicPlaying = false;
+      updateMusicUI();
+    }
+
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener("click", () => {
+        if (isMusicPlaying) stopMusic();
+        else startMusic();
+      });
+    }
+
+    /* =======================================================================
+       6. INTERACTIVE ENVELOPE COVER GATE
+       ======================================================================= */
+    const coverGate = document.getElementById("cover-gate");
+    const openInviteBtn = document.getElementById("open-invite-btn");
+    const openSilentBtn = document.getElementById("open-silent-btn");
+
+    function openInvitation(withSound) {
+      if (withSound) startMusic();
+      if (coverGate) {
+        coverGate.classList.add("is-open");
+        setTimeout(() => {
+          coverGate.style.display = "none";
+        }, 850);
+      }
+      launchConfetti("both");
+    }
+
+    if (openInviteBtn) {
+      openInviteBtn.addEventListener("click", () => openInvitation(true));
+    }
+    if (openSilentBtn) {
+      openSilentBtn.addEventListener("click", () => openInvitation(false));
+    }
+
+    /* =======================================================================
+       7.5 INTERACTIVE "AKHILESH VS. SUSHMALA" FUN FACTS FLIP CARDS
+       ======================================================================= */
+    const funFactsGrid = document.getElementById("fun-facts-grid");
+    const flipAllBtn = document.getElementById("flip-all-btn");
+    const revealedFactIds = new Set();
+
+    function updateFunFactsScoreboard() {
+      const revealedCount = revealedFactIds.size;
+      const total = PARENT_FUN_FACTS.length;
+      const revealedLabel = document.getElementById("facts-revealed-text");
+      if (revealedLabel) {
+        revealedLabel.textContent = `${revealedCount} of ${total} Cards Flipped`;
+      }
+
+      let akhileshCount = 0;
+      let sushmalaCount = 0;
+      let bothCount = 0;
+
+      PARENT_FUN_FACTS.forEach((item) => {
+        if (revealedFactIds.has(item.id)) {
+          if (item.who === "akhilesh") akhileshCount++;
+          else if (item.who === "sushmala") sushmalaCount++;
+          else bothCount++;
+        }
+      });
+
+      const elA = document.getElementById("score-akhilesh");
+      const elS = document.getElementById("score-sushmala");
+      const elB = document.getElementById("score-both");
+      if (elA) elA.textContent = akhileshCount;
+      if (elS) elS.textContent = sushmalaCount;
+      if (elB) elB.textContent = bothCount;
+
+      if (flipAllBtn) {
+        flipAllBtn.textContent = revealedCount === total ? "Reset Cards" : "Flip All Cards";
+      }
+    }
+
+    function renderFunFactsCards() {
+      if (!funFactsGrid) return;
+      funFactsGrid.innerHTML = PARENT_FUN_FACTS.map((item) => {
+        const backBg =
+          item.who === "akhilesh"
+            ? "bg-powderLight border-powder/40"
+            : item.who === "sushmala"
+            ? "bg-blushLight border-blush/40"
+            : "bg-goldLight border-gold/40";
+
+        const badgeClass =
+          item.who === "akhilesh"
+            ? "bg-powder text-white"
+            : item.who === "sushmala"
+            ? "bg-blush text-white"
+            : "bg-gold text-white";
+
+        return `
+          <button
+            type="button"
+            class="flip-card text-left w-full cursor-pointer focus:outline-none group"
+            data-fact-id="${item.id}"
+            aria-pressed="false"
+          >
+            <div class="flip-card-inner">
+              <!-- Front Face -->
+              <div class="flip-card-face rounded-2xl bg-ivory border border-gold/25 p-4 flex flex-col items-center justify-center text-center shadow-sm group-hover:border-gold/60 transition-colors">
+                <div class="w-11 h-11 rounded-2xl bg-white border border-gold/20 shadow-sm flex items-center justify-center text-2xl mb-2.5">
+                  ${item.icon}
+                </div>
+                <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal leading-snug">
+                  ${item.question}
+                </h3>
+                <p class="text-[11px] text-muted mt-1 leading-snug">
+                  ${item.prompt}
+                </p>
+                <span class="mt-2.5 text-[10px] uppercase tracking-widest font-semibold text-gold">
+                  Tap to Reveal
+                </span>
+              </div>
+
+              <!-- Back Face -->
+              <div class="flip-card-face flip-card-back rounded-2xl border-2 ${backBg} p-4 flex flex-col items-center justify-between text-center shadow-card">
+                <span class="text-[10px] uppercase tracking-widest font-semibold text-muted">
+                  ${item.question}
+                </span>
+                <div>
+                  <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold ${badgeClass} shadow-sm mb-2">
+                    ${item.answer}
+                  </span>
+                  <p class="font-serif text-xs sm:text-sm font-medium text-charcoal leading-snug">
+                    &ldquo;${item.note}&rdquo;
+                  </p>
+                </div>
+                <span class="text-[10px] uppercase tracking-wider text-muted/80">
+                  Tap to flip back
+                </span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      funFactsGrid.querySelectorAll(".flip-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-fact-id");
+          const isFlipped = card.classList.toggle("is-flipped");
+          card.setAttribute("aria-pressed", String(isFlipped));
+          if (isFlipped) revealedFactIds.add(id);
+          else revealedFactIds.delete(id);
+          updateFunFactsScoreboard();
+        });
+      });
+
+      updateFunFactsScoreboard();
+    }
+
+    if (flipAllBtn) {
+      flipAllBtn.addEventListener("click", () => {
+        const allRevealed = revealedFactIds.size === PARENT_FUN_FACTS.length;
+        funFactsGrid.querySelectorAll(".flip-card").forEach((card) => {
+          const id = card.getAttribute("data-fact-id");
+          if (allRevealed) {
+            card.classList.remove("is-flipped");
+            card.setAttribute("aria-pressed", "false");
+            revealedFactIds.delete(id);
+          } else {
+            card.classList.add("is-flipped");
+            card.setAttribute("aria-pressed", "true");
+            revealedFactIds.add(id);
+          }
+        });
+        updateFunFactsScoreboard();
+      });
+    }
+
+    /* =======================================================================
+       8. INTERACTIVE VOTE CARDS & LIVE POLL BAR
+       ======================================================================= */
+    const state = {
+      votes: { boy: 0, girl: 0 },
+      selectedTeam: null,
+      adults: 1,
+      kids: 0,
+      wishes: [],
+    };
+
+    const voteBoyCard = document.getElementById("vote-boy-card");
+    const voteGirlCard = document.getElementById("vote-girl-card");
+
+    function renderPollBar() {
+      const total = state.votes.boy + state.votes.girl;
+      const boyPct = total === 0 ? 50 : Math.round((state.votes.boy / total) * 100);
+      const girlPct = total === 0 ? 50 : 100 - boyPct;
+
+      const boyPctEl = document.getElementById("boy-percent");
+      const girlPctEl = document.getElementById("girl-percent");
+      const totalLabelEl = document.getElementById("total-votes-label");
+      const boyBarEl = document.getElementById("boy-bar");
+      const girlBarEl = document.getElementById("girl-bar");
+
+      if (boyPctEl) boyPctEl.textContent = `${boyPct}%`;
+      if (girlPctEl) girlPctEl.textContent = `${girlPct}%`;
+      if (totalLabelEl) {
+        totalLabelEl.textContent = total === 1 ? "1 vote cast" : `${total} votes cast`;
+      }
+      if (boyBarEl) boyBarEl.style.width = `${boyPct}%`;
+      if (girlBarEl) girlBarEl.style.width = `${girlPct}%`;
+    }
+
+    function selectTeamCard(team, triggerConfetti = true) {
+      state.selectedTeam = team;
+
+      [voteBoyCard, voteGirlCard].forEach((card) => {
+        if (!card) return;
+        const isSelected = card.getAttribute("data-team") === team;
+        const checkBadge = card.querySelector(".vote-check");
+        if (checkBadge) checkBadge.classList.toggle("hidden", !isSelected);
+        card.classList.toggle("ring-2", isSelected);
+        if (card.getAttribute("data-team") === "boy") {
+          card.classList.toggle("ring-powder", isSelected);
+        } else {
+          card.classList.toggle("ring-blush", isSelected);
+        }
+      });
+
+      // Sync with the RSVP radio buttons
+      const radio = document.querySelector(`input[name="teamVote"][value="${team}"]`);
+      if (radio) radio.checked = true;
+
+      if (triggerConfetti && (team === "boy" || team === "girl")) {
+        launchConfetti(team);
+      }
+    }
+
+    if (voteBoyCard) {
+      voteBoyCard.addEventListener("click", () => selectTeamCard("boy", true));
+    }
+    if (voteGirlCard) {
+      voteGirlCard.addEventListener("click", () => selectTeamCard("girl", true));
+    }
+
+    document.querySelectorAll('input[name="teamVote"]').forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (val === "boy" || val === "girl") {
+          selectTeamCard(val, false);
+        } else {
+          selectTeamCard(null, false);
+        }
+      });
+    });
+
+    /* =======================================================================
+       9. RSVP FORM CONTROLS, VALIDATION & GOOGLE SHEETS SUBMISSION
+       ======================================================================= */
+    const rsvpForm = document.getElementById("rsvp-form");
+    const attendingDetails = document.getElementById("attending-details");
+    const adultsCountEl = document.getElementById("adults-count");
+    const kidsCountEl = document.getElementById("kids-count");
+    const formErrorEl = document.getElementById("form-error");
+    const formErrorText = document.getElementById("form-error-text");
+    const submitBtn = document.getElementById("rsvp-submit-btn");
+    const submitBtnText = document.getElementById("submit-btn-text");
+    const submitSpinner = document.getElementById("submit-spinner");
+    const rsvpConfirmation = document.getElementById("rsvp-confirmation");
+    const confirmHeading = document.getElementById("confirm-heading");
+    const confirmMessage = document.getElementById("confirm-message");
+    const editRsvpBtn = document.getElementById("edit-rsvp-btn");
+    const anotherRsvpBtn = document.getElementById("another-rsvp-btn");
+
+    function showFormError(msg) {
+      if (formErrorText) formErrorText.textContent = msg;
+      if (formErrorEl) {
+        formErrorEl.classList.remove("hidden");
+        formErrorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function hideFormError() {
+      if (formErrorEl) formErrorEl.classList.add("hidden");
+    }
+
+    // Show/hide guest count & food preference based on attendance
+    document.querySelectorAll('input[name="attending"]').forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        if (!attendingDetails) return;
+        const isAttending = e.target.value === "yes";
+        attendingDetails.classList.toggle("hidden", !isAttending);
+      });
+    });
+
+    // Adults & Kids +/- Steppers
+    document.querySelectorAll("button[data-stepper]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-stepper");
+        const dir = Number(btn.getAttribute("data-dir"));
+        if (type === "adults") {
+          state.adults = Math.max(1, Math.min(12, state.adults + dir));
+          if (adultsCountEl) adultsCountEl.textContent = state.adults;
+        } else if (type === "kids") {
+          state.kids = Math.max(0, Math.min(12, state.kids + dir));
+          if (kidsCountEl) kidsCountEl.textContent = state.kids;
+        }
+      });
+    });
+
+    if (rsvpForm) {
+      rsvpForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideFormError();
+
+        const nameInput = document.getElementById("guest-name");
+        const contactInput = document.getElementById("guest-contact");
+        const dietaryInput = document.getElementById("guest-dietary");
+        const predictionInput = document.getElementById("guest-prediction");
+        const wishInput = document.getElementById("guest-wish");
+
+        const name = nameInput ? nameInput.value.trim() : "";
+        const contact = contactInput ? contactInput.value.trim() : "";
+        const attendingRadio = document.querySelector('input[name="attending"]:checked');
+        const attending = attendingRadio ? attendingRadio.value : "yes";
+        const foodRadio = document.querySelector('input[name="foodPreference"]:checked');
+        const foodPreference = foodRadio ? foodRadio.value : "";
+        const extraDietary = dietaryInput ? dietaryInput.value.trim() : "";
+        const teamRadio = document.querySelector('input[name="teamVote"]:checked');
+        const teamVote = teamRadio ? teamRadio.value : "cake";
+        const prediction = predictionInput ? predictionInput.value.trim() : "";
+        const wish = wishInput ? wishInput.value.trim() : "";
+
+        if (!name) {
+          showFormError("Please enter your name(s) to submit your RSVP.");
+          if (nameInput) nameInput.focus();
+          return;
+        }
+
+        if (attending === "yes" && !foodPreference) {
+          showFormError("Please select your preferred food option (Veg, Non-Veg, or Both).");
+          return;
+        }
+
+        // Combine preferred food & extra notes into the existing Dietary Notes column
+        let combinedDietary = "";
+        if (attending === "yes") {
+          combinedDietary = extraDietary
+            ? `${foodPreference} — ${extraDietary}`
+            : foodPreference;
+        }
+
+        const payload = {
+          timestamp: new Date().toISOString(),
+          name,
+          contact,
+          attending,
+          adults: attending === "yes" ? state.adults : 0,
+          kids: attending === "yes" ? state.kids : 0,
+          dietary: combinedDietary,
+          teamVote,
+          prediction,
+          wish,
+        };
+
+        // Show loading spinner
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitBtnText) submitBtnText.textContent = "Sending RSVP...";
+        if (submitSpinner) submitSpinner.classList.remove("hidden");
+
+        try {
+          if (GOOGLE_SCRIPT_URL) {
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload),
+            });
+          }
+
+          // Optimistically update local poll & guestbook wall
+          if (teamVote === "boy") state.votes.boy += 1;
+          else if (teamVote === "girl") state.votes.girl += 1;
+          renderPollBar();
+
+          if (wish) {
+            state.wishes.unshift({
+              name,
+              team: teamVote,
+              prediction,
+              wish,
+            });
+            renderWishesWall();
+          }
+
+          // Personalized confirmation message
+          const teamLabel =
+            teamVote === "boy"
+              ? "Team Boy 💙"
+              : teamVote === "girl"
+              ? "Team Girl 💗"
+              : "Team Cake 🍰";
+
+          if (confirmHeading) {
+            confirmHeading.textContent =
+              attending === "yes" ? `See You Soon, ${name}!` : `Thank You, ${name}!`;
+          }
+          if (confirmMessage) {
+            confirmMessage.textContent =
+              attending === "yes"
+                ? `Your RSVP for ${state.adults} adult${state.adults === 1 ? "" : "s"}${
+                    state.kids > 0 ? ` and ${state.kids} kid${state.kids === 1 ? "" : "s"}` : ""
+                  } (${foodPreference}) is confirmed! We locked in your vote for ${teamLabel}.`
+                : `We'll miss you on January 2nd, but thank you for sending your love and voting for ${teamLabel}!`;
+          }
+
+          rsvpForm.classList.add("hidden");
+          if (rsvpConfirmation) rsvpConfirmation.classList.remove("hidden");
+          launchConfetti(teamVote === "boy" || teamVote === "girl" ? teamVote : "both");
+        } catch (err) {
+          showFormError("Something went wrong sending your RSVP. Please try again in a moment.");
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtnText) submitBtnText.textContent = "Send My RSVP";
+          if (submitSpinner) submitSpinner.classList.add("hidden");
+        }
+      });
+    }
+
+    if (editRsvpBtn) {
+      editRsvpBtn.addEventListener("click", () => {
+        if (rsvpConfirmation) rsvpConfirmation.classList.add("hidden");
+        if (rsvpForm) rsvpForm.classList.remove("hidden");
+      });
+    }
+
+    if (anotherRsvpBtn) {
+      anotherRsvpBtn.addEventListener("click", () => {
+        if (rsvpForm) {
+          rsvpForm.reset();
+          state.adults = 1;
+          state.kids = 0;
+          if (adultsCountEl) adultsCountEl.textContent = "1";
+          if (kidsCountEl) kidsCountEl.textContent = "0";
+          if (attendingDetails) attendingDetails.classList.remove("hidden");
+          selectTeamCard(null, false);
+          rsvpForm.classList.remove("hidden");
+        }
+        if (rsvpConfirmation) rsvpConfirmation.classList.add("hidden");
+      });
+    }
+
+    /* =======================================================================
+       10. LIVE GUESTBOOK WALL & GOOGLE SHEETS SYNC
+       ======================================================================= */
+    function renderWishesWall() {
+      const grid = document.getElementById("wishes-grid");
+      if (!grid) return;
+
+      if (!state.wishes || state.wishes.length === 0) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-3 text-center py-10 px-6 rounded-3xl bg-white/80 border border-dashed border-gold/30 text-muted text-sm">
+            Be the first to leave a sweet wish for Akhilesh &amp; Sushmala&rsquo;s little one in the RSVP form above!
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = state.wishes
+        .map((item) => {
+          const badge =
+            item.team === "boy"
+              ? `<span class="px-2.5 py-0.5 rounded-full bg-powderLight text-powder text-[11px] font-semibold">Team Boy</span>`
+              : item.team === "girl"
+              ? `<span class="px-2.5 py-0.5 rounded-full bg-blushLight text-blush text-[11px] font-semibold">Team Girl</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full bg-goldLight text-gold text-[11px] font-semibold">Team Cake</span>`;
+
+          const predictionHtml = item.prediction
+            ? `<p class="text-xs text-muted mt-2 pt-2 border-t border-gold/15"><span class="font-semibold text-charcoal">Guess:</span> ${escapeHtml(
+                item.prediction
+              )}</p>`
+            : "";
+
+          return `
+            <article class="bg-white/90 border border-gold/20 rounded-2xl p-5 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="font-serif text-base font-semibold text-charcoal truncate">${escapeHtml(item.name)}</h3>
+                  ${badge}
+                </div>
+                <p class="text-sm text-charcoal/90 leading-relaxed">&ldquo;${escapeHtml(item.wish)}&rdquo;</p>
+              </div>
+              ${predictionHtml}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function syncFromGoogleSheets() {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.votes) {
+          state.votes.boy = Number(data.votes.boy) || 0;
+          state.votes.girl = Number(data.votes.girl) || 0;
+          renderPollBar();
+        }
+        if (data && Array.isArray(data.wishes)) {
+          state.wishes = data.wishes;
+          renderWishesWall();
+        }
+      } catch (err) {
+        // Silently keep local state if offline or preview sandbox blocks cross-origin GET
+      }
+    }
+
+    // Initialize Page
+    bindConfigToDOM();
+    initFadeUpObserver();
+    renderFunFactsCards();
+    renderPollBar();
+    renderWishesWall();
+    syncFromGoogleSheets();
+  </script>
+</body>
+</html>
