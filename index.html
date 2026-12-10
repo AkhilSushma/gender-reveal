@@ -207,6 +207,15 @@
   <!-- Optional HTML5 Audio element (activated automatically when CUSTOM_SONG_URL is set) -->
   <audio id="custom-audio" loop preload="auto"></audio>
 
+  <!-- Hidden YouTube Audio Player Container (1x1px so mobile browsers allow audio playback) -->
+  <div
+    id="yt-music-container"
+    aria-hidden="true"
+    style="position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden;z-index:-1;"
+  >
+    <div id="yt-music-player"></div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- 1. INTERACTIVE ENVELOPE COVER GATE (TAP TO OPEN)                      -->
   <!-- ===================================================================== -->
@@ -962,7 +971,9 @@
      */
     // Upload an MP3 to your GitHub repo (e.g., "./song.mp3") and paste the path here:
     const CUSTOM_SONG_URL = "";
-    const CUSTOM_SONG_TITLE = "Lullaby Preview";
+    // YouTube song ("Before We Know – Gender Reveal Song 2026 | HarmonyHub"):
+    const YOUTUBE_VIDEO_ID = "wuKxKnqtvWI";
+    const CUSTOM_SONG_TITLE = "Before We Know";
 
     // Connected to your deployed Google Apps Script Web App URL:
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfW_AiPlPHqpOZht98nmd57Nbd0itNqCjnp5aoE8_beXTISwDeg0Yu4Rl4IW10BPgtNA/exec";
@@ -1057,14 +1068,95 @@
     function bindConfigToDOM() {
       document.querySelectorAll("[data-bind]").forEach((el) => {
         const key = el.getAttribute("data-bind");
-        if (EVENT_CONFIG[key]) {
+        if (key && EVENT_CONFIG[key]) {
           el.textContent = EVENT_CONFIG[key];
         }
       });
 
       const mapsBtn = document.getElementById("maps-link-btn");
-      if (mapsBtn) mapsBtn.href = EVENT_CONFIG.mapsUrl;
+      if (mapsBtn && EVENT_CONFIG.mapsUrl) {
+        mapsBtn.href = EVENT_CONFIG.mapsUrl;
+      }
 
+      const musicSubLabel = document.getElementById("music-sub-label");
+      if (musicSubLabel) {
+        if (CUSTOM_SONG_URL || YOUTUBE_VIDEO_ID) {
+          musicSubLabel.textContent = CUSTOM_SONG_TITLE || "Reveal Song";
+        } else {
+          musicSubLabel.textContent = "Lullaby Preview";
+        }
+      }
+    }
+
+    /* =======================================================================
+       2. SCROLL FADE-UP REVEAL OBSERVER
+       ======================================================================= */
+    function initFadeUpObserver() {
+      const elements = document.querySelectorAll(".fade-up");
+      if (!elements.length) return;
+
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /* =======================================================================
+       3. LIVE COUNTDOWN TIMER & ONE-TAP CALENDAR BUTTONS
+       ======================================================================= */
+    function initCountdown() {
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-mins");
+      const secsEl = document.getElementById("cd-secs");
+      const labelEl = document.getElementById("countdown-label");
+      if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+      const targetTime = new Date(EVENT_CONFIG.revealDateISO).getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (isNaN(targetTime) || diff <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minsEl.textContent = "00";
+          secsEl.textContent = "00";
+          if (labelEl) labelEl.textContent = "It's Reveal Time! 🎉";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minsEl.textContent = String(mins).padStart(2, "0");
+        secsEl.textContent = String(secs).padStart(2, "0");
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function setupCalendarButtons() {
       const googleCalBtn = document.getElementById("google-cal-btn");
       if (googleCalBtn) {
         const params = new URLSearchParams({
@@ -1080,109 +1172,44 @@
       const icsBtn = document.getElementById("ics-download-btn");
       if (icsBtn) {
         icsBtn.addEventListener("click", () => {
-          const icsLines = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Gender Reveal RSVP//EN",
-            "BEGIN:VEVENT",
-            `DTSTART:${EVENT_CONFIG.eventStart}`,
-            `DTEND:${EVENT_CONFIG.eventEnd}`,
-            `SUMMARY:${EVENT_CONFIG.calendarTitle}`,
-            `DESCRIPTION:${EVENT_CONFIG.calendarDescription}`,
-            `LOCATION:${EVENT_CONFIG.venueAddress}`,
-            "END:VEVENT",
-            "END:VCALENDAR",
-          ].join("\r\n");
+          try {
+            const icsContent = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//Akhilesh & Sushmala//Gender Reveal//EN",
+              "BEGIN:VEVENT",
+              `DTSTART:${EVENT_CONFIG.eventStart}`,
+              `DTEND:${EVENT_CONFIG.eventEnd}`,
+              `SUMMARY:${EVENT_CONFIG.calendarTitle}`,
+              `DESCRIPTION:${EVENT_CONFIG.calendarDescription}`,
+              `LOCATION:${EVENT_CONFIG.venueAddress}`,
+              "END:VEVENT",
+              "END:VCALENDAR",
+            ].join("\r\n");
 
-          const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = "Akhilesh-Sushmala-Gender-Reveal.ics";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Akhilesh-Sushmala-Gender-Reveal.ics";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          } catch (err) {
+            // Silently ignore if blob downloads are restricted
+          }
         });
       }
-
-      const musicSubLabel = document.getElementById("music-sub-label");
-      if (musicSubLabel) {
-        musicSubLabel.textContent = CUSTOM_SONG_TITLE || "Lullaby Preview";
-      }
     }
 
     /* =======================================================================
-       2. LIVE COUNTDOWN TIMER
-       ======================================================================= */
-    function updateCountdown() {
-      const targetTime = new Date(EVENT_CONFIG.revealDateISO).getTime();
-      const now = Date.now();
-      const diff = targetTime - now;
-
-      const daysEl = document.getElementById("cd-days");
-      const hoursEl = document.getElementById("cd-hours");
-      const minsEl = document.getElementById("cd-mins");
-      const secsEl = document.getElementById("cd-secs");
-      const labelEl = document.getElementById("countdown-label");
-
-      if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
-
-      if (diff <= 0) {
-        daysEl.textContent = "00";
-        hoursEl.textContent = "00";
-        minsEl.textContent = "00";
-        secsEl.textContent = "00";
-        if (labelEl) labelEl.textContent = "It's Reveal Day!";
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      daysEl.textContent = String(days).padStart(2, "0");
-      hoursEl.textContent = String(hours).padStart(2, "0");
-      minsEl.textContent = String(mins).padStart(2, "0");
-      secsEl.textContent = String(secs).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    /* =======================================================================
-       3. SCROLL FADE-IN ANIMATIONS
-       ======================================================================= */
-    function initFadeUpObserver() {
-      const elements = document.querySelectorAll(".fade-up");
-      if (!("IntersectionObserver" in window)) {
-        elements.forEach((el) => el.classList.add("visible"));
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-
-      elements.forEach((el) => observer.observe(el));
-    }
-
-    /* =======================================================================
-       4. RESPONSIVE CONFETTI ENGINE
+       4. CELEBRATION CONFETTI ENGINE
        ======================================================================= */
     const confettiCanvas = document.getElementById("confetti-canvas");
     const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
     let confettiParticles = [];
-    let confettiFrameId = null;
+    let confettiAnimId = null;
 
     function resizeConfettiCanvas() {
       if (!confettiCanvas) return;
@@ -1195,11 +1222,12 @@
 
     function launchConfetti(theme = "both") {
       if (!confettiCanvas || !confettiCtx) return;
+      resizeConfettiCanvas();
 
       const palettes = {
-        boy: ["#7BB3D9", "#A7D0EC", "#C6A15B", "#FFFFFF"],
-        girl: ["#E698A8", "#F4BAC6", "#C6A15B", "#FFFFFF"],
-        both: ["#7BB3D9", "#E698A8", "#C6A15B", "#F4D69B", "#FFFFFF"],
+        boy: ["#7BB3D9", "#5C9CC7", "#A9D1EC", "#C6A15B", "#FFFFFF"],
+        girl: ["#E698A8", "#D77B8F", "#F4C2CC", "#C6A15B", "#FFFFFF"],
+        both: ["#7BB3D9", "#E698A8", "#C6A15B", "#A9D1EC", "#F4C2CC"],
       };
       const colors = palettes[theme] || palettes.both;
 
@@ -1208,55 +1236,52 @@
           x: Math.random() * confettiCanvas.width,
           y: -20 - Math.random() * 140,
           w: 6 + Math.random() * 6,
-          h: 4 + Math.random() * 5,
+          h: 4 + Math.random() * 8,
           color: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 4,
-          vy: 2.5 + Math.random() * 4,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.2,
-          alpha: 1,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.5 + Math.random() * 4.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.2,
+          opacity: 1,
         });
       }
 
-      if (!confettiFrameId) {
-        animateConfetti();
-      }
-    }
+      if (!confettiAnimId) {
+        const animateConfetti = () => {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
 
-    function animateConfetti() {
-      if (!confettiCtx || !confettiCanvas) return;
-      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiParticles = confettiParticles.filter((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.angle += p.spin;
+            if (p.y > confettiCanvas.height * 0.78) {
+              p.opacity -= 0.025;
+            }
+            if (p.opacity <= 0 || p.y > confettiCanvas.height + 30) return false;
 
-      confettiParticles = confettiParticles.filter((p) => p.alpha > 0.02 && p.y < confettiCanvas.height + 30);
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.opacity);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.angle);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+            return true;
+          });
 
-      confettiParticles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.04;
-        p.rot += p.vRot;
-        if (p.y > confettiCanvas.height * 0.72) {
-          p.alpha -= 0.02;
-        }
-
-        confettiCtx.save();
-        confettiCtx.globalAlpha = Math.max(0, p.alpha);
-        confettiCtx.translate(p.x, p.y);
-        confettiCtx.rotate(p.rot);
-        confettiCtx.fillStyle = p.color;
-        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        confettiCtx.restore();
-      });
-
-      if (confettiParticles.length > 0) {
-        confettiFrameId = requestAnimationFrame(animateConfetti);
-      } else {
-        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        confettiFrameId = null;
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(animateConfetti);
+          } else {
+            confettiAnimId = null;
+          }
+        };
+        confettiAnimId = requestAnimationFrame(animateConfetti);
       }
     }
 
     /* =======================================================================
-       5. BACKGROUND MUSIC ENGINE (CUSTOM MP3 OR BUILT-IN LULLABY SYNTH)
+       5. BACKGROUND MUSIC ENGINE (CUSTOM MP3, YOUTUBE SONG, OR LULLABY)
        ======================================================================= */
     const customAudioEl = document.getElementById("custom-audio");
     const musicToggleBtn = document.getElementById("music-toggle-btn");
@@ -1268,7 +1293,13 @@
     let lullabyTimer = null;
     let lullabyNoteIdx = 0;
 
-    // Gentle music-box arpeggio notes (Hz) used when CUSTOM_SONG_URL is blank
+    // YouTube IFrame Player state
+    let ytPlayer = null;
+    let ytPlayerReady = false;
+    let ytUnavailable = false;
+    let pendingYouTubePlay = false;
+
+    // Gentle music-box arpeggio notes (Hz) used as fallback if YouTube/MP3 is unavailable
     const LULLABY_NOTES = [
       523.25, 659.25, 783.99, 1046.5, 783.99, 659.25,
       587.33, 698.46, 880.0, 1046.5, 880.0, 698.46,
@@ -1297,18 +1328,134 @@
       }
     }
 
-    function updateMusicUI() {
+    function updateMusicUI(statusOverride) {
       if (musicStatusText) {
-        musicStatusText.textContent = isMusicPlaying ? "Playing" : "Sound Off";
+        musicStatusText.textContent =
+          statusOverride || (isMusicPlaying ? "Playing" : "Sound Off");
       }
       if (eqBarsEl) {
         eqBarsEl.classList.toggle("music-playing", isMusicPlaying);
       }
     }
 
+    function startLullabyFallback() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        isMusicPlaying = true;
+        updateMusicUI();
+
+        if (!lullabyTimer) {
+          playLullabyNote(LULLABY_NOTES[lullabyNoteIdx % LULLABY_NOTES.length]);
+          lullabyNoteIdx++;
+          lullabyTimer = setInterval(() => {
+            playLullabyNote(LULLABY_NOTES[lullabyNoteIdx % LULLABY_NOTES.length]);
+            lullabyNoteIdx++;
+          }, 620);
+        }
+      } catch (err) {
+        isMusicPlaying = false;
+        updateMusicUI();
+      }
+    }
+
+    // Load YouTube IFrame API in the background so the song is ready on tap
+    function initYouTubeMusicPlayer() {
+      if (CUSTOM_SONG_URL || !YOUTUBE_VIDEO_ID) return;
+
+      const createPlayer = () => {
+        try {
+          const playerVars = {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+            playlist: YOUTUBE_VIDEO_ID,
+          };
+          if (window.location.origin && window.location.origin.startsWith("http")) {
+            playerVars.origin = window.location.origin;
+          }
+
+          ytPlayer = new window.YT.Player("yt-music-player", {
+            height: "1",
+            width: "1",
+            videoId: YOUTUBE_VIDEO_ID,
+            playerVars,
+            events: {
+              onReady: (event) => {
+                ytPlayerReady = true;
+                event.target.setVolume(75);
+                if (pendingYouTubePlay) {
+                  pendingYouTubePlay = false;
+                  try {
+                    event.target.unMute();
+                    event.target.playVideo();
+                  } catch (err) {
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                  }
+                }
+              },
+              onStateChange: (event) => {
+                if (!window.YT || !window.YT.PlayerState) return;
+                if (event.data === window.YT.PlayerState.PLAYING) {
+                  isMusicPlaying = true;
+                  updateMusicUI();
+                } else if (event.data === window.YT.PlayerState.PAUSED) {
+                  isMusicPlaying = false;
+                  updateMusicUI();
+                } else if (event.data === window.YT.PlayerState.ENDED) {
+                  // Seamless loop when the song ends
+                  event.target.playVideo();
+                }
+              },
+              onError: () => {
+                // Gracefully fall back to the built-in lullaby if embedding is blocked
+                ytUnavailable = true;
+                const shouldFallback = pendingYouTubePlay || isMusicPlaying;
+                pendingYouTubePlay = false;
+                if (shouldFallback) {
+                  startLullabyFallback();
+                }
+              },
+            },
+          });
+        } catch (err) {
+          ytUnavailable = true;
+        }
+      };
+
+      if (window.YT && window.YT.Player) {
+        createPlayer();
+      } else {
+        const previousReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof previousReady === "function") previousReady();
+          createPlayer();
+        };
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        tag.onerror = () => {
+          ytUnavailable = true;
+        };
+        document.head.appendChild(tag);
+      }
+    }
+
+    initYouTubeMusicPlayer();
+
     function startMusic() {
       if (isMusicPlaying) return;
 
+      // Priority 1: Direct MP3 file if provided
       if (CUSTOM_SONG_URL && customAudioEl) {
         if (customAudioEl.getAttribute("src") !== CUSTOM_SONG_URL) {
           customAudioEl.src = CUSTOM_SONG_URL;
@@ -1327,31 +1474,42 @@
         return;
       }
 
-      // Fallback: built-in gentle Web Audio API lullaby
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
-        isMusicPlaying = true;
-        updateMusicUI();
-
-        playLullabyNote(LULLABY_NOTES[lullabyNoteIdx % LULLABY_NOTES.length]);
-        lullabyNoteIdx++;
-        lullabyTimer = setInterval(() => {
-          playLullabyNote(LULLABY_NOTES[lullabyNoteIdx % LULLABY_NOTES.length]);
-          lullabyNoteIdx++;
-        }, 620);
-      } catch (err) {
-        isMusicPlaying = false;
-        updateMusicUI();
+      // Priority 2: Embedded YouTube song ("Before We Know")
+      if (YOUTUBE_VIDEO_ID && !ytUnavailable) {
+        if (ytPlayer && ytPlayerReady) {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(75);
+            ytPlayer.playVideo();
+            isMusicPlaying = true;
+            updateMusicUI();
+            return;
+          } catch (err) {
+            // Fall through to lullaby fallback below
+          }
+        } else {
+          // Player is still loading; start automatically as soon as it's ready
+          pendingYouTubePlay = true;
+          updateMusicUI("Loading...");
+          return;
+        }
       }
+
+      // Priority 3: Built-in gentle Web Audio API lullaby fallback
+      startLullabyFallback();
     }
 
     function stopMusic() {
+      pendingYouTubePlay = false;
       if (customAudioEl) {
         customAudioEl.pause();
+      }
+      if (ytPlayer && ytPlayerReady) {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (err) {
+          // Ignore pause errors
+        }
       }
       if (lullabyTimer) {
         clearInterval(lullabyTimer);
@@ -1363,7 +1521,7 @@
 
     if (musicToggleBtn) {
       musicToggleBtn.addEventListener("click", () => {
-        if (isMusicPlaying) stopMusic();
+        if (isMusicPlaying || pendingYouTubePlay) stopMusic();
         else startMusic();
       });
     }
@@ -1871,6 +2029,8 @@
     // Initialize Page
     bindConfigToDOM();
     initFadeUpObserver();
+    initCountdown();
+    setupCalendarButtons();
     renderFunFactsCards();
     renderPollBar();
     renderWishesWall();
